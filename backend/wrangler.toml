@@ -1,0 +1,41 @@
+name = "dropcode"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# One deploy serves everything:
+#   /         -> landing page   (public/index.html)
+#   /app/     -> Flutter web app (public/app/, built with --base-href /app/)
+#   /api/*    -> this Worker (Hono)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dropcode"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+[vars]
+# "mock" runs a built-in Fiber simulator (no nodes needed, good for UI work).
+# "live" talks to your real Fiber nodes over JSON-RPC.
+FIBER_MODE = "mock"
+FIBER_CURRENCY = "Fibt"           # Fibt = testnet, Fibb = mainnet
+NGN_PER_CKB = "25"                # demo conversion rate for showing naira prices
+HOLD_SECONDS = "86400"            # how long a payment can stay locked (24h)
+APP_URL = ""                      # e.g. https://dropcode.example.com (blank = same origin)
+
+# Set these as secrets in live mode (never commit them):
+#   wrangler secret put FIBER_BUYER_RPC    -> https://buyer-node.example.com   (via Cloudflare Tunnel)
+#   wrangler secret put FIBER_VENDOR_RPC   -> https://vendor-node.example.com
+#   wrangler secret put FIBER_RIDER_RPC    -> https://rider-node.example.com
+#   wrangler secret put FIBER_RPC_TOKEN    -> optional bearer token (Biscuit) for the nodes

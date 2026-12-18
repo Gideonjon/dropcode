@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local live-mode testing against Fiber nodes (or `npm run mock:fiber`).
+FIBER_MODE=live
+FIBER_BUYER_RPC=http://127.0.0.1:8231
+FIBER_VENDOR_RPC=http://127.0.0.1:8232
+FIBER_RIDER_RPC=http://127.0.0.1:8233
+# FIBER_RPC_TOKEN=

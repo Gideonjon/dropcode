@@ -1,0 +1,22 @@
+{
+  "name": "dropcode-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply dropcode --local",
+    "db:migrate:remote": "wrangler d1 migrations apply dropcode --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node test/e2e.mjs",
+    "mock:fiber": "node test/fiber-mock-server.mjs"
+  },
+  "dependencies": {
+    "hono": "4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250924.0",
+    "typescript": "5.7.2",
+    "wrangler": "^4.40.0"
+  }
+}
