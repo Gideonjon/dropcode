@@ -8,3 +8,4 @@ app/.dart_tool/
 app/.flutter-plugins
 app/.flutter-plugins-dependencies
 .DS_Store
+config.bat

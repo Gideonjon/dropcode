@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "node init && wrangler dev",
     "db:migrate:local": "wrangler d1 migrations apply dropcode --local",
     "db:migrate:remote": "wrangler d1 migrations apply dropcode --remote",
     "deploy": "wrangler deploy",
