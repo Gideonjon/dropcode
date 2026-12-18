@@ -1,19 +1,26 @@
 name: dropcode
-description: "A new Flutter project."
+description: Pay on delivery, without the cash. Buyer, vendor and rider app on Fiber Network.
 publish_to: 'none'
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.13.0
+  sdk: '>=3.4.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  http: ^1.2.2
+  web_socket_channel: ^3.0.1
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^6.0.2
+  shared_preferences: ^2.3.3
+  crypto: ^3.0.6
+  google_fonts: ^6.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^6.0.0
+  flutter_lints: ^4.0.0
 
 flutter:
   uses-material-design: true
