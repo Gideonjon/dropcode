@@ -14,7 +14,7 @@ run_worker_first = true
 [[d1_databases]]
 binding = "DB"
 database_name = "dropcode"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "e69dfc6a-f2c8-46d7-ba61-27969b1067ed"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]
