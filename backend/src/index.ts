@@ -173,14 +173,9 @@ app.get('/app', (c) => c.redirect('/app/', 301));
 
 // Landing page
 app.get('/', async (c) => {
-  const response = await c.env.ASSETS.fetch(
+  return c.env.ASSETS.fetch(
     new Request(new URL('/index.html', c.req.url))
   );
-
-  const ct = response.headers.get('content-type') ?? '';
-  return ct.includes('text/html')
-    ? withAbsolutePreviews(response, new URL(c.req.url).origin)
-    : response;
 });
 
 // Flutter application: always serve Flutter's index.html at /app/
