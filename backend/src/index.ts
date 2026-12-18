@@ -164,35 +164,51 @@ app.get('/api/ws', async (c) => {
   return c.env.HUB.get(c.env.HUB.idFromName(room)).fetch(c.req.raw);
 });
 
+
 /* ----------------------------------------------------------- web (static) */
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
 
 app.get('/app', (c) => c.redirect('/app/', 301));
 
-// Link previews need absolute URLs: rewrite the landing page's og/twitter tags for this domain.
-function withAbsolutePreviews(res: Response, origin: string): Response {
-  const abs = (v: string | null) => (v && v.startsWith('/') ? origin + v : v);
-  const fix = { element(el: Element) { const v = el.getAttribute('content'); const a = abs(v); if (a && a !== v) el.setAttribute('content', a); } };
-  return new HTMLRewriter()
-    .on('meta[property="og:image"]', fix)
-    .on('meta[property="og:url"]', fix)
-    .on('meta[name="twitter:image"]', fix)
-    .transform(res);
-}
+// Landing page
+app.get('/', async (c) => {
+  const response = await c.env.ASSETS.fetch(
+    new Request(new URL('/index.html', c.req.url))
+  );
+
+  const ct = response.headers.get('content-type') ?? '';
+  return ct.includes('text/html')
+    ? withAbsolutePreviews(response, new URL(c.req.url).origin)
+    : response;
+});
+
+// Flutter application: always serve Flutter's index.html at /app/
+app.get('/app/', async (c) => {
+  return c.env.ASSETS.fetch(
+    new Request(new URL('/app/index.html', c.req.url))
+  );
+});
+
+// Flutter assets and client-side routes
+app.all('/app/*', async (c) => {
+  const response = await c.env.ASSETS.fetch(c.req.raw);
+
+  if (response.status === 404) {
+    return c.env.ASSETS.fetch(
+      new Request(new URL('/app/index.html', c.req.url))
+    );
+  }
+
+  return response;
+});
 
 app.all('*', async (c) => {
-  if (c.req.path === '/' || c.req.path === '/index.html') {
-    const page = await c.env.ASSETS.fetch(c.req.raw);
-    const ct = page.headers.get('content-type') ?? '';
-    return ct.includes('text/html') ? withAbsolutePreviews(page, new URL(c.req.url).origin) : page;
-  }
-  const res = await c.env.ASSETS.fetch(c.req.raw);
-  if (res.status === 404 && c.req.path.startsWith('/app/')) {
-    // Single-page app fallback for the Flutter build.
-    return c.env.ASSETS.fetch(new Request(new URL('/app/index.html', c.req.url), c.req.raw));
-  }
-  return res;
+  return c.env.ASSETS.fetch(c.req.raw);
 });
 
 export default app;
+function withAbsolutePreviews(response: Response, origin: string): any {
+  throw new Error('Function not implemented.');
+}
+
